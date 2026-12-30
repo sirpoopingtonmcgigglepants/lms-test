@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Site name]: courses, lessons and progress in one place</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6fb;--card:#fff;--ink:#17213a;--mute:#566079;--line:#d7deec;--blue:#2f4bd8;--onblue:#fff;--sun:#ffd25a;--mint:#bfe8d4;--pink:#f8cbd8}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111729;--card:#1a223a;--ink:#eef1fa;--mute:#a9b2cb;--line:#2e3857;--blue:#93a5ff;--onblue:#111729;--sun:#6e5612;--mint:#1f5440;--pink:#6b2c41}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:1rem/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:70rem;margin:auto;padding:0 1.25rem}
+nav{display:flex;align-items:center;gap:1.5rem;padding-top:1rem;padding-bottom:1rem;flex-wrap:wrap}
+.logo{font-size:1.5rem;font-weight:700;margin-right:auto}
+.btn{display:inline-block;background:var(--blue);color:var(--onblue);padding:.65rem 1.2rem;border:0;border-radius:.5rem;font:600 1rem Figtree,system-ui,sans-serif;cursor:pointer}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center;padding-top:3rem;padding-bottom:4rem}
+h1{font-size:clamp(2.4rem,5.5vw,4rem);margin-bottom:1rem}
+.hero p{color:var(--mute);font-size:1.15rem;max-width:32rem;margin-bottom:1.75rem}
+.week{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.25rem}
+.week h2{font-size:1.2rem;margin-bottom:.75rem}
+.slot{display:grid;grid-template-columns:3.5rem 1fr;gap:.75rem;margin-top:.6rem;align-items:center}
+.slot div{padding:.7rem .9rem;border-radius:.5rem;background:var(--mint);font-weight:600}
+.slot:nth-of-type(2) div{background:var(--sun);margin-left:1.5rem}
+.slot:nth-of-type(3) div{background:var(--pink)}
+h2{font-size:2rem}
+section{padding-top:3rem;padding-bottom:3rem}
+.top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+input{font:inherit;padding:.6rem .9rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--ink);width:min(100%,18rem)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem}
+.course{background:var(--card);border:1px solid var(--line);border-radius:.75rem;overflow:hidden}
+.course span{display:block;height:5.5rem;background:var(--c)}
+.course div{padding:1rem}
+.course p{color:var(--mute)}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.roles h3{border-top:4px solid var(--blue);padding-top:.75rem;margin-bottom:.4rem}
+.roles p,footer{color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:2rem 0}
+@media(max-width:48rem){.hero,.roles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="wrap">
+  <a class="logo" href="#">[Site name]</a>
+  <a href="#courses">Courses</a>
+  <a href="#roles">How it helps</a>
+  <a class="btn" href="#">Log in</a>
+</nav>
+
+<header class="wrap hero">
+  <div>
+    <h1>Know what to study next</h1>
+    <p>Lessons, assignments, quizzes and feedback in one place, for students and the people teaching them.</p>
+    <a class="btn" href="#courses">Browse courses</a>
+    <a class="btn" href="giabaotoan.html">Go to maths course</a>
+  </div>
+  <aside class="week" aria-label="Sample weekly schedule">
+    <h2>Your week</h2>
+    <div class="slot"><b>[Day]</b><div>[Course name]: live lesson, [time]</div></div>
+    <div class="slot"><b>[Day]</b><div>[Course name]: [assignment] due</div></div>
+    <div class="slot"><b>[Day]</b><div>[Course name]: [quiz name]</div></div>
+  </aside>
+</header>
+
+<main>
+<section class="wrap" id="courses">
+  <div class="top">
+    <h2>Popular courses</h2>
+    <input id="q" type="search" placeholder="Search courses" aria-label="Search courses">
+  </div>
+  <div class="grid">
+    <article class="course" style="--c:var(--mint)"><span></span><div><h3>[Course name 1]</h3><p>[Number] lessons, [level]</p></div></article>
+    <article class="course" style="--c:var(--sun)"><span></span><div><h3>[Course name 2]</h3><p>[Number] lessons, [level]</p></div></article>
+    <article class="course" style="--c:var(--pink)"><span></span><div><h3>[Course name 3]</h3><p>[Number] lessons, [level]</p></div></article>
+    <article class="course" style="--c:var(--line)"><span></span><div><h3>[Course name 4]</h3><p>[Number] lessons, [level]</p></div></article>
+  </div>
+  <p id="none" hidden>No courses match. Try a shorter word.</p>
+</section>
+
+<section class="wrap" id="roles">
+  <h2 style="margin-bottom:1.5rem">One place for everyone</h2>
+  <div class="roles">
+    <div><h3>Students</h3><p>See deadlines, resume lessons and track your progress in each course.</p></div>
+    <div><h3>Teachers</h3><p>Publish lessons, set quizzes and give feedback without juggling tools.</p></div>
+    <div><h3>Parents</h3><p>Check attendance, grades and upcoming work at a glance.</p></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© [Year] [Site name]. Help, privacy and contact links go here.</div></footer>
+
+<script>
+const q=document.getElementById('q'),cards=[...document.querySelectorAll('.course')];
+q.addEventListener('input',()=>{
+  const t=q.value.trim().toLowerCase();
+  cards.forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(t));
+  document.getElementById('none').hidden=cards.some(c=>!c.hidden);
+});
+</script>
+</body>
+</html>
